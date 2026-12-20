@@ -1,0 +1,66 @@
+### PRUEBA 1: Obtener todos los usuarios al principio
+GET http://localhost:3000/api/users
+Content-Type: application/json
+
+###
+
+### PRUEBA 2: Crear un usuario nuevo
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "userName": "nolo_cinema",
+  "fullName": "Manuel Lopez",
+  "description": "Fanatico del mundo audivisual",
+  "email": "nolo@gmail.com",
+  "password": "miPasswordSecreta123",
+  "birthDate": "2001-09-15"
+}
+
+###
+
+### PRUEBA 3: Volver a obtener los usuarios
+GET http://localhost:3000/api/users/6af0cf85ca87183ddd0fa131
+Content-Type: application/json
+
+###
+### PRUEBA 4: Subir un vídeo enlazado a el usuario creado
+POST http://localhost:3000/api/videos
+Content-Type: application/json
+
+{
+  "title": "Hablemos del cine",
+  "description": "En este vídeo aprenderemos cual fue el origen del cine",
+  "thumbnailUrl": "http://imagen.com",
+  "videoUrl": "http://videos.com",
+  "isForMinors": true,
+  "author": "6af0cf85ca87183ddd0fa131" 
+}
+
+### PRUEBA 5: Listar todos los vídeos con sus contadores
+GET http://localhost:3000/api/videos
+Content-Type: application/json
+
+### PRUEBA 6: Obtener el vídeo específico por su ID
+GET http://localhost:3000/api/videos/6af0cfd9ca87183ddd0fa132
+Content-Type: application/json
+
+###
+
+### PRUEBA 7: Modificar el título y la descripción del vídeo 
+PUT http://localhost:3000/api/videos/6af0cfd9ca87183ddd0fa132
+Content-Type: application/json
+
+{
+  "title": "La historia del cine 1ª parte",
+  "description": "Breve introduccion al cine"
+}
+
+###
+
+### PRUEBA 8: Borrar el vídeo de la base de datos
+DELETE http://localhost:3000/api/videos/6af0cfd9ca87183ddd0fa132
+Content-Type: application/json
+
+### Prueba de error 500 para Slack
+//GET http://localhost:3000/test-error
